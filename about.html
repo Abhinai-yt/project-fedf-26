@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>About Us</title>
+  <style>
+    body {
+      background-image: url("BG3.jpg");
+      background-repeat: no-repeat;
+      background-attachment: scroll;
+      background-size: cover;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* --- Consistent Navigation Bar --- */
+    nav {
+      background-color: lightsalmon;
+      height: 10%;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 10px 0;
+    }
+
+    nav a {
+      color: black;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    nav a:hover {
+      color: white;
+      text-decoration: underline;
+    }
+
+    h1 {
+      text-align: center;
+      color: black;
+      text-decoration: underline;
+      margin-top: 30px;
+    }
+
+    form {
+      width: 60%;
+      margin: 0 auto;
+      background-color: rgba(255, 255, 255, 0.8);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    fieldset {
+      margin-bottom: 20px;
+      border: 2px solid #333;
+      border-radius: 10px;
+      background-color: #ffffffcc;
+      padding: 15px;
+    }
+
+    legend {
+      font-weight: bold;
+      font-size: 18px;
+      color: #333;
+    }
+
+    img {
+      border-radius: 8px;
+      margin-left: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Consistent Navigation Bar -->
+  <nav>
+    <a href="homepage.html">Home</a>
+    <a href="admin.html">Admin (Teacher)</a>
+    <a href="user.html">User (Student)</a>
+    <a href="more.html">More Information</a>
+    <a href="about.html">About Us</a>
+  </nav>
+
+  <h1>About Us</h1>
+
+  <form action="/submit_biography" method="post">
+    <fieldset>
+      <legend>Member 1</legend>
+      <strong>Name:</strong> P. Abhinai Kumar<br>
+      <strong>ID No:</strong> 2400030056<br>
+      <strong>Email:</strong> 2400030056@kluniversity.in<br>
+      <img src="abhi1.jpg" alt="Abhinai Kumar" height="100" width="100" align="right">
+    </fieldset>
+
+    <fieldset>
+      <legend>Member 2</legend>
+      <strong>Name:</strong> K. Satya Sai Ramkrishna Reddy<br>
+      <strong>ID No:</strong> 2400033154<br>
+      <strong>Email:</strong> 2400033154@kluniversity.in<br>
+      <img src="ahish.jpg" alt="Satya Sai Ramkrishna Reddy" height="100" width="100" align="right">
+    </fieldset>
+
+    <fieldset>
+      <legend>Member 3</legend>
+      <strong>Name:</strong> S. Mohammed Afridi<br>
+      <strong>ID No:</strong> 2400030099<br>
+      <strong>Email:</strong> 2400030099@kluniversity.in<br>
+      <img src="jas.jpg" alt="Mohammed Afridi" height="100" width="100" align="right">
+    </fieldset>
+  </form>
+</body>
+</html>

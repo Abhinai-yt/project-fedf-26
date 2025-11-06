@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Admin Panel</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-image: url('BG3.jpg'); /* 🔹 Main background image */
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-attachment: fixed;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 🔹 Navigation bar */
+    nav {
+      background-color: lightsalmon;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 14px 0;
+      width: 100%;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    nav a {
+      flex: 1;
+      text-align: center;
+      color: black;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      background-color: #ffa07a;
+    }
+
+    /* 🔹 Main area */
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* 🔹 Login box */
+    .login-box {
+      background-image: url('login-bg.jpg'); /* ✅ background image for login box */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      padding: 40px 50px;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      width: 360px;
+      text-align: center;
+      color: white;
+    }
+
+    .login-box h2 {
+      margin-bottom: 20px;
+      color: black;
+      text-shadow: 1px 1px 3px black;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border: none;
+      box-sizing: border-box;
+    }
+
+    .login-box button {
+      background-color: red; /* 🔹 Red login button */
+      color: white;
+      border: none;
+      padding: 10px;
+      width: 100%;
+      margin-top: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+
+    .login-box button:hover {
+      background-color: darkred;
+    }
+
+    .error {
+      color: yellow;
+      margin-top: 10px;
+    }
+
+    /* 🔹 Admin Panel */
+    .admin-panel {
+      display: none;
+      background-image: url('admin-bg.jpg'); /* ✅ background image for admin panel */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      width: 80%;
+      max-width: 700px;
+      padding: 30px 40px;
+      margin: 50px auto;
+      color: white;
+    }
+
+    .admin-panel h2 {
+      text-align: center;
+      background-color: white;  /* 🔹 White background */
+      color: black;             /* 🔹 Black text */
+      padding: 10px;
+      border-radius: 6px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+      color: black;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: none;
+      box-sizing: border-box;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px;
+      background-color: red;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: darkred;
+    }
+
+    ul {
+      list-style-type: square;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 10px;
+      background-color: rgba(224, 255, 224, 0.8);
+      padding: 10px;
+      border-radius: 5px;
+      color: black;
+    }
+
+    #logoutBtn {
+      background-color: crimson;
+      float: right;
+    }
+
+    #logoutBtn:hover {
+      background-color: darkred;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🔹 Navigation -->
+  <nav>
+    <a href="homepage.html">Home</a>
+    <a href="admin.html">ADMIN (TEACHER)</a>
+    <a href="user.html">USER (STUDENT)</a>
+    <a href="more.html">More Information</a>
+    <a href="about.html">About Us</a>
+  </nav>
+
+  <!-- 🔹 LOGIN BOX -->
+  <main>
+    <div class="login-box" id="loginBox">
+      <h2>Admin Login</h2>
+      <input type="text" id="username" placeholder="Enter username" required>
+      <input type="password" id="password" placeholder="Enter password" required>
+      <button onclick="login()">Login</button>
+      <p class="error" id="errorMsg"></p>
+    </div>
+  </main>
+
+  <!-- 🔹 ADMIN PANEL -->
+  <div class="admin-panel" id="adminPanel">
+    <button id="logoutBtn" onclick="logout()">Logout</button>
+    <h2>Admin Panel</h2>
+
+    <form onsubmit="createAssignment(event)">
+      <label>Project Title:</label>
+      <input type="text" id="projectTitle" required>
+
+      <label>Description:</label>
+      <textarea id="projectDesc" required></textarea>
+
+      <button type="submit">Create Assignment</button>
+    </form>
+
+    <h3>All Assignments</h3>
+    <ul id="assignmentList"></ul>
+  </div>
+
+  <script>
+    // 🔹 Change your admin login details here
+    const ADMIN_CREDENTIALS = {
+      username: 'admin',
+      password: 'Admin@123'
+    };
+
+    const assignments = [];
+
+    function login() {
+      const user = document.getElementById('username').value.trim();
+      const pass = document.getElementById('password').value.trim();
+      const errorMsg = document.getElementById('errorMsg');
+
+      if (user === ADMIN_CREDENTIALS.username && pass === ADMIN_CREDENTIALS.password) {
+        alert('✅ Successfully Logged In!');
+        document.getElementById('loginBox').style.display = 'none';
+        document.getElementById('adminPanel').style.display = 'block';
+      } else {
+        errorMsg.textContent = '❌ Invalid username or password!';
+      }
+    }
+
+    function logout() {
+      document.getElementById('adminPanel').style.display = 'none';
+      document.getElementById('loginBox').style.display = 'flex';
+      document.getElementById('username').value = '';
+      document.getElementById('password').value = '';
+      document.getElementById('errorMsg').textContent = '';
+    }
+
+    function createAssignment(event) {
+      event.preventDefault();
+      const title = document.getElementById("projectTitle").value;
+      const desc = document.getElementById("projectDesc").value;
+
+      const assignment = { title, desc };
+      assignments.push(assignment);
+      displayAssignments();
+
+      document.getElementById("projectTitle").value = "";
+      document.getElementById("projectDesc").value = "";
+    }
+
+    function displayAssignments() {
+      const list = document.getElementById("assignmentList");
+      list.innerHTML = "";
+
+      assignments.forEach((a, index) => {
+        const item = document.createElement("li");
+        item.innerHTML = `<strong>${index + 1}. ${a.title}</strong><br>Description: ${a.desc}`;
+        list.appendChild(item);
+      });
+    }
+  </script>
+
+</body>
+</html>

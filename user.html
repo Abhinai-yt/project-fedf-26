@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Login - Student Panel</title>
+  <style>
+    /* 🔹 General Page Background */
+    body {
+      background-image: url('BG3.jpg'); /* Main page background */
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-size: cover;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    /* 🔹 Navigation Bar */
+    nav {
+      background-color: lightsalmon;
+      height: 10%;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 10px 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    nav a {
+      color: black;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      background-color: #ffa07a;
+    }
+
+    /* 🔹 Login Box */
+    .login-box {
+      background-image: url('login-bg.jpg'); /* 🎨 Background for login box */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+
+      color: white;
+      padding: 40px 50px;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+      width: 360px;
+      text-align: center;
+      margin: 100px auto;
+      border: 2px solid white;
+    }
+
+    .login-box h2 {
+      margin-bottom: 20px;
+      color: rgb(20, 20, 19);
+      text-shadow: 1px 1px 3px black;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border: none;
+      outline: none;
+    }
+
+    .login-box button {
+      background-color: red; /* 🔴 Login button */
+      color: white;
+      border: none;
+      padding: 10px;
+      width: 100%;
+      margin-top: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .login-box button:hover {
+      background-color: darkred;
+    }
+
+    .error {
+      color: yellow;
+      margin-top: 10px;
+    }
+
+    /* 🔹 Student Panel */
+    .student-panel {
+      display: none;
+      background-image: url('student-bg.jpg'); /* 🎨 Student panel background */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      width: 80%;
+      max-width: 800px;
+      padding: 30px 40px;
+      margin: 30px auto;
+      color: black;
+    }
+
+    h2 {
+      background-color: white;
+      color: black;
+      padding: 10px;
+      border-radius: 5px;
+      text-align: center;
+    }
+
+    form {
+      margin-bottom: 20px;
+      padding: 15px;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.8);
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      color: black;
+      font-weight: bold;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px;
+      background-color: #00796b;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    li {
+      background-color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 10px;
+      padding: 10px;
+      border-radius: 5px;
+    }
+
+    #logoutBtn {
+      background-color: crimson;
+      float: right;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 8px 16px;
+      cursor: pointer;
+    }
+
+    #logoutBtn:hover {
+      background-color: darkred;
+    }
+  </style>
+</head>
+<body>
+  <!-- 🔹 Navigation -->
+  <nav>
+    <a href="homepage.html">Home</a>
+    <a href="admin.html">ADMIN (TEACHER)</a>
+    <a href="user.html">USER (STUDENT)</a>
+    <a href="more.html">More Information</a>
+    <a href="about.html">About Us</a>
+  </nav>
+
+  <!-- 🔹 USER LOGIN BOX -->
+  <div class="login-box" id="loginBox">
+    <h2>User Login</h2>
+    <input type="text" id="username" placeholder="Enter username" required>
+    <input type="password" id="password" placeholder="Enter password" required>
+    <button onclick="login()">Login</button>
+    <p class="error" id="errorMsg"></p>
+  </div>
+
+  <!-- 🔹 STUDENT PANEL -->
+  <div class="student-panel" id="studentPanel">
+    <button id="logoutBtn" onclick="logout()">Logout</button>
+    <h2>Student Panel</h2>
+
+    <!-- Submit Work Form -->
+    <form onsubmit="submitWork(event)">
+      <label>Project ID:</label>
+      <input type="number" id="projectId" required>
+
+      <label>Your Name:</label>
+      <input type="text" id="studentName" required>
+
+      <label>Submission:</label>
+      <textarea id="submissionContent" required></textarea>
+
+      <button type="submit">Submit Work</button>
+    </form>
+
+    <h3>All Submissions</h3>
+    <ul id="submissionList"></ul>
+
+    <!-- Review Form -->
+    <form onsubmit="submitReview(event)">
+      <h3>Review Peer Submission</h3>
+      <label>Submission ID:</label>
+      <input type="number" id="reviewSubmissionId" required>
+
+      <label>Your Name:</label>
+      <input type="text" id="reviewerName" required>
+
+      <label>Feedback:</label>
+      <textarea id="reviewFeedback" required></textarea>
+
+      <label>Rating (1-5):</label>
+      <input type="number" id="reviewRating" min="1" max="5" required>
+
+      <button type="submit">Submit Review</button>
+    </form>
+
+    <h3>All Reviews</h3>
+    <ul id="reviewList"></ul>
+  </div>
+
+  <!-- 🔹 Script -->
+  <script>
+    const USERS = [
+      { username: 'student', password: 'Student@123' }
+    ];
+
+    const submissions = [];
+    const reviews = [];
+
+    function login() {
+      const user = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value.trim();
+      const errorMsg = document.getElementById("errorMsg");
+
+      const foundUser = USERS.find(u => u.username === user && u.password === pass);
+
+      if (foundUser) {
+        alert("✅ Successfully Logged In!");
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("studentPanel").style.display = "block";
+      } else {
+        errorMsg.textContent = "❌ Invalid username or password!";
+      }
+    }
+
+    function logout() {
+      document.getElementById("studentPanel").style.display = "none";
+      document.getElementById("loginBox").style.display = "block";
+      document.getElementById("username").value = "";
+      document.getElementById("password").value = "";
+      document.getElementById("errorMsg").textContent = "";
+    }
+
+    function submitWork(event) {
+      event.preventDefault();
+      const projectId = document.getElementById("projectId").value;
+      const studentName = document.getElementById("studentName").value;
+      const content = document.getElementById("submissionContent").value;
+
+      const submission = { id: submissions.length + 1, projectId, studentName, content };
+      submissions.push(submission);
+      displaySubmissions();
+
+      document.getElementById("projectId").value = "";
+      document.getElementById("studentName").value = "";
+      document.getElementById("submissionContent").value = "";
+    }
+
+    function displaySubmissions() {
+      const list = document.getElementById("submissionList");
+      list.innerHTML = "";
+      submissions.forEach(sub => {
+        const item = document.createElement("li");
+        item.innerHTML = `<strong>Submission #${sub.id}</strong><br>
+                          Project ID: ${sub.projectId}<br>
+                          Student: ${sub.studentName}<br>
+                          Content: ${sub.content}`;
+        list.appendChild(item);
+      });
+    }
+
+    function submitReview(event) {
+      event.preventDefault();
+      const submissionId = document.getElementById("reviewSubmissionId").value;
+      const reviewerName = document.getElementById("reviewerName").value;
+      const feedback = document.getElementById("reviewFeedback").value;
+      const rating = document.getElementById("reviewRating").value;
+
+      const review = { id: reviews.length + 1, submissionId, reviewerName, feedback, rating };
+      reviews.push(review);
+      displayReviews();
+
+      document.getElementById("reviewSubmissionId").value = "";
+      document.getElementById("reviewerName").value = "";
+      document.getElementById("reviewFeedback").value = "";
+      document.getElementById("reviewRating").value = "";
+    }
+
+    function displayReviews() {
+      const list = document.getElementById("reviewList");
+      list.innerHTML = "";
+      reviews.forEach(r => {
+        const item = document.createElement("li");
+        item.innerHTML = `<strong>Review #${r.id}</strong><br>
+                          For Submission ID: ${r.submissionId}<br>
+                          Reviewer: ${r.reviewerName}<br>
+                          Feedback: ${r.feedback}<br>
+                          Rating: ${r.rating}/5`;
+        list.appendChild(item);
+      });
+    }
+  </script>
+</body>
+</html>
